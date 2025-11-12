@@ -16,7 +16,12 @@ class PreferenceConstants {
   static const profileImage = "PROFILE_IMAGE";
   static const adminProfile = "ADMIN_PROFILE";
 
-
   // 🗂️ Category (baru)
   static const lastCreatedCategory = "LAST_CREATED_CATEGORY";
+
+  static const profileInitial = 'profile_initial';
+  static const profilePrimaryColor = 'profile_primary_color';
+  static const profileBackgroundTop = 'profile_background_top';
+  static const profileBackgroundDown = 'profile_background_down';
+  static const profileTextColor = 'profile_text_color';
 }

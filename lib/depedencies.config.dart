@@ -20,6 +20,10 @@ import 'package:mq_apps/application/auth/admin/register_admin_auth_bloc/register
     as _i774;
 import 'package:mq_apps/application/auth/admin/update_admin_auth_bloc/update_admin_auth_bloc.dart'
     as _i429;
+import 'package:mq_apps/application/auth/user/login_auth_bloc/login_auth_bloc.dart'
+    as _i196;
+import 'package:mq_apps/application/auth/user/register_auth_bloc/register_auth_bloc.dart'
+    as _i270;
 import 'package:mq_apps/application/podcast/category/admin_category_bloc/admin_category_bloc.dart'
     as _i908;
 import 'package:mq_apps/application/podcast/category/create_admin_category_bloc/create_admin_category_bloc.dart'
@@ -36,6 +40,8 @@ import 'package:mq_apps/domain/repository/auth/admin/register_admin_auth_reposit
     as _i313;
 import 'package:mq_apps/domain/repository/auth/admin/update_admin_auth_repositories.dart'
     as _i749;
+import 'package:mq_apps/domain/repository/auth/user/auth_repositories.dart'
+    as _i891;
 import 'package:mq_apps/domain/repository/podcast/category/category_admin_repositories.dart'
     as _i93;
 import 'package:mq_apps/domain/repository/podcast/category/create_category_admin_repositories.dart'
@@ -52,6 +58,7 @@ import 'package:mq_apps/infrastructure/interface/auth/admin/i_register_admin_aut
     as _i711;
 import 'package:mq_apps/infrastructure/interface/auth/admin/i_update_admin_auth_repositories.dart'
     as _i148;
+import 'package:mq_apps/infrastructure/interface/auth/user/i_auth.dart' as _i47;
 import 'package:mq_apps/infrastructure/interface/podcast/category/i_category_admin_repositories.dart'
     as _i49;
 import 'package:mq_apps/infrastructure/interface/podcast/category/i_create_category_admin_repositories.dart'
@@ -70,6 +77,7 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
+    gh.lazySingleton<_i47.IAuthRepository>(() => _i891.AuthRepository());
     gh.lazySingleton<_i148.IUpdateAdminAuthRepository>(
         () => _i749.UpdateAdminAuthRepository());
     gh.lazySingleton<_i268.ICreateCategoryAdminRepository>(
@@ -96,6 +104,10 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i806.LoginAdminAuthBloc(gh<_i155.ILoginAdminAuthRepository>()));
     gh.factory<_i166.MeAdminAuthBloc>(
         () => _i166.MeAdminAuthBloc(gh<_i600.IMeAdminAuthRepository>()));
+    gh.factory<_i270.RegisterAuthBloc>(
+        () => _i270.RegisterAuthBloc(gh<_i47.IAuthRepository>()));
+    gh.factory<_i196.LoginAuthBloc>(
+        () => _i196.LoginAuthBloc(gh<_i47.IAuthRepository>()));
     gh.factory<_i211.LogoutAdminAuthBloc>(() =>
         _i211.LogoutAdminAuthBloc(gh<_i697.ILogoutAdminAuthRepository>()));
     gh.factory<_i908.AdminCategoryBloc>(

@@ -9,6 +9,8 @@ import 'package:mq_apps/application/auth/admin/login_admin_auth_bloc/login_admin
 import 'package:mq_apps/application/auth/admin/logout_admin_auth.bloc/logout_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/register_admin_auth_bloc/register_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/update_admin_auth_bloc/update_admin_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/login_auth_bloc/login_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/register_auth_bloc/register_auth_bloc.dart';
 
 // 🎧 Category Blocs
 import 'package:mq_apps/application/podcast/category/create_admin_category_bloc/create_admin_category_bloc.dart';
@@ -37,44 +39,32 @@ class MyApp extends StatelessWidget {
         return MultiBlocProvider(
           providers: [
             // 🔹 PrayerBloc
-            BlocProvider(
-              create: (_) => PrayerBloc(PrayerRepository()),
-            ),
+            BlocProvider(create: (_) => PrayerBloc(PrayerRepository())),
 
             // 🔹 Login Admin Bloc
-            BlocProvider(
-              create: (_) => locator<LoginAdminAuthBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<LoginAdminAuthBloc>()),
 
             // 🔹 Me Admin Bloc
-            BlocProvider(
-              create: (_) => locator<MeAdminAuthBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<MeAdminAuthBloc>()),
 
             // 🔹 Update Admin Bloc
-            BlocProvider(
-              create: (_) => locator<UpdateAdminAuthBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<UpdateAdminAuthBloc>()),
 
             // 🔹 Register Admin Bloc
-            BlocProvider(
-              create: (_) => locator<RegisterAdminAuthBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<RegisterAdminAuthBloc>()),
 
             // ✅ Logout Admin Bloc
-            BlocProvider(
-              create: (_) => locator<LogoutAdminAuthBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<LogoutAdminAuthBloc>()),
 
             // ✅ Create Admin Category Bloc
-            BlocProvider(
-              create: (_) => locator<CreateAdminCategoryBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<CreateAdminCategoryBloc>()),
 
             // ✅ Admin Category Bloc (Get All Category)
-            BlocProvider(
-              create: (_) => locator<AdminCategoryBloc>(),
-            ),
+            BlocProvider(create: (_) => locator<AdminCategoryBloc>()),
+
+            BlocProvider(create: (_) => locator<RegisterAuthBloc>()),
+
+            BlocProvider(create: (_) => locator<LoginAuthBloc>()),
           ],
           child: MaterialApp.router(
             title: 'MQFM',
@@ -82,7 +72,7 @@ class MyApp extends StatelessWidget {
             routerConfig: appRouter.router,
             theme: ThemeData(
               brightness: Brightness.dark,
-              scaffoldBackgroundColor: const Color(0xFF101010),
+              scaffoldBackgroundColor: const Color(0xFF111111),
               colorScheme: ColorScheme.fromSeed(
                 seedColor: Colors.deepPurple,
                 brightness: Brightness.dark,

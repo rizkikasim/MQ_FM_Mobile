@@ -62,7 +62,9 @@ Future<double?> getDoubleValuesPreference({required String key}) async {
   return prefs.getDouble(key);
 }
 
-Future<List<String>> getStringListValuesPreference({required String key}) async {
+Future<List<String>> getStringListValuesPreference({
+  required String key,
+}) async {
   final prefs = await SharedPreferences.getInstance();
   return prefs.getStringList(key) ?? [];
 }

@@ -2,163 +2,284 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mq_apps/application/auth/admin/login_admin_auth_bloc/login_admin_auth_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mq_apps/application/auth/user/login_auth_bloc/login_auth_bloc.dart';
+import 'package:mq_apps/domain/core/common/error/failure.dart';
 import 'package:mq_apps/domain/core/constant/preference_constants.dart';
 import 'package:mq_apps/domain/core/helper/preference_helper.dart';
-import 'package:mq_apps/infrastructure/entities/auth/admin/login_admin_auth.dart';
-import 'package:mq_apps/presentation/core/components/auth/auth_app_bar.dart';
-import 'package:mq_apps/presentation/core/components/auth/auth_button.dart';
-import 'package:mq_apps/presentation/core/components/auth/auth_header.dart';
-import 'package:mq_apps/presentation/core/shared/form/email_field.dart';
-import 'package:mq_apps/presentation/core/common/or_divider.dart';
-import 'package:mq_apps/presentation/core/common/password_field.dart';
-import 'package:mq_apps/presentation/core/common/sign_up_link.dart';
-import 'package:mq_apps/presentation/core/common/social_login_button.dart';
-import 'package:mq_apps/presentation/core/utils/constant/app_string.dart';
-import 'package:mq_apps/presentation/core/utils/constant/dimension_string.dart';
-import 'package:mq_apps/presentation/routes/app_router.dart';
-import 'package:mq_apps/presentation/routes/app_router_path.dart';
+import 'package:mq_apps/infrastructure/entities/auth/user/auth.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final ValueNotifier<bool> _obscurePasswordNotifier = ValueNotifier(true);
-  final TapGestureRecognizer _signUpTapRecognizer = TapGestureRecognizer();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  bool _isPasswordVisible = false;
+  final _identifierController = TextEditingController();
+  final _passwordController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    _signUpTapRecognizer.onTap = () {
-      appRouter.router.go(RoutePaths.register);
-    };
-  }
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    _obscurePasswordNotifier.dispose();
-    _signUpTapRecognizer.dispose();
-    super.dispose();
-  }
-
-  void _togglePasswordVisibility() {
-    _obscurePasswordNotifier.value = !_obscurePasswordNotifier.value;
-  }
-
-  void _onLoginPressed(BuildContext context) {
-    final email = _emailController.text.trim();
-    final password = _passwordController.text.trim();
-
-    if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Email dan password tidak boleh kosong')),
-      );
-      return;
-    }
-
-    context.read<LoginAdminAuthBloc>().add(
-          LoginAdminAuthEvent.loginAdmin(email: email, password: password),
-        );
-  }
+  final Color kPrimaryColor = const Color(0xFFFFD600);
+  final Color kTextFieldColor = const Color(0xFF2C2C2E);
+  final Color kSecondaryTextColor = Colors.grey;
+  final Color kPrimaryTextColor = Colors.white;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AuthAppBar(backRouteName: 'selectPage'),
-      body: BlocConsumer<LoginAdminAuthBloc, LoginAdminAuthState>(
-        listener: (context, state) async {
-          await state.maybeWhen(
-            loadSuccess: (LoginAdminAuth data) async {
-              final token = data.token ?? '';
-              final username = data.username ?? '';
+    return BlocConsumer<LoginAuthBloc, LoginAuthState>(
+      listener: (context, state) async {
+        await state.maybeWhen(
+          loadSuccess: (UserAuth data) async {
+            final d = data.data;
+            final token = d?.token ?? '';
+            final username = d?.username ?? '';
 
-              // ✅ simpan token ke SharedPreferences
-              if (token.isNotEmpty) {
-                await addStringToPreference(
-                  key: PreferenceConstants.accessToken,
-                  value: token,
-                );
-              }
-
-              // (opsional) simpan username juga
-              if (username.isNotEmpty) {
-                await addStringToPreference(
-                  key: 'username',
-                  value: username,
-                );
-              }
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'Login berhasil, selamat datang $username',
-                  ),
-                ),
+            if (token.isNotEmpty) {
+              await addStringToPreference(
+                key: PreferenceConstants.accessToken,
+                value: token,
               );
+            }
 
-              await Future.delayed(const Duration(milliseconds: 400));
-              if (context.mounted) {
-                appRouter.router.go(RoutePaths.bottomNavBar);
-              }
-            },
-            loadFailure: (failure) async {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(failure.message ?? 'Login gagal')),
+            if (username.isNotEmpty) {
+              await addStringToPreference(
+                key: PreferenceConstants.username,
+                value: username,
               );
-            },
-            orElse: () async {},
-          );
-        },
-        builder: (context, state) {
-          final isLoading = state.maybeWhen(
-            loadInProgress: () => true,
-            orElse: () => false,
-          );
+            }
 
-          return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: AppDimens.paddingHScreen),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const AuthHeader(
-                  title: AppStrings.welcomeBack,
-                  subtitle: AppStrings.loginSubtitle,
+            final theme = d?.profileTheme;
+            if (theme != null) {
+              await addStringToPreference(
+                key: PreferenceConstants.profileInitial,
+                value: theme.initial ?? '',
+              );
+              await addStringToPreference(
+                key: PreferenceConstants.profilePrimaryColor,
+                value: theme.primaryColor ?? '',
+              );
+              await addStringToPreference(
+                key: PreferenceConstants.profileBackgroundTop,
+                value: theme.backgroundTop ?? '',
+              );
+              await addStringToPreference(
+                key: PreferenceConstants.profileBackgroundDown,
+                value: theme.backgroundDown ?? '',
+              );
+              await addStringToPreference(
+                key: PreferenceConstants.profileTextColor,
+                value: theme.textColor ?? '',
+              );
+            }
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('✅ Welcome back, $username!')),
+            );
+
+            await Future.delayed(const Duration(milliseconds: 300));
+            if (context.mounted) context.go('/app');
+          },
+          loadFailure: (Failure failure) async {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('❌ ${failure.message ?? "Login gagal"}'),
+              ),
+            );
+          },
+          orElse: () async {},
+        );
+      },
+      builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          loadInProgress: () => true,
+          orElse: () => false,
+        );
+
+        return Scaffold(
+          backgroundColor: Colors.black,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 50.h),
+                    Text(
+                      'Sign In',
+                      style: TextStyle(
+                        color: kPrimaryTextColor,
+                        fontSize: 32.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+                    Text(
+                      'Hi! Welcome back, you\'ve been missed',
+                      style: TextStyle(
+                        color: kSecondaryTextColor,
+                        fontSize: 16.sp,
+                      ),
+                    ),
+                    SizedBox(height: 48.h),
+
+                    // --- Identifier ---
+                    Text(
+                      'Email / Username / Phone',
+                      style: TextStyle(color: kPrimaryTextColor, fontSize: 16.sp),
+                    ),
+                    SizedBox(height: 8.h),
+                    _buildTextField(
+                      controller: _identifierController,
+                      hint: 'Enter your identifier',
+                      obscureText: false,
+                    ),
+                    SizedBox(height: 20.h),
+
+                    // --- Password ---
+                    Text(
+                      'Password',
+                      style: TextStyle(color: kPrimaryTextColor, fontSize: 16.sp),
+                    ),
+                    SizedBox(height: 8.h),
+                    _buildTextField(
+                      controller: _passwordController,
+                      hint: 'Enter your Password',
+                      obscureText: !_isPasswordVisible,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isPasswordVisible
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: kSecondaryTextColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _isPasswordVisible = !_isPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () {},
+                        child: Text(
+                          'Forgot Password?',
+                          style: TextStyle(
+                            color: kPrimaryColor,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 24.h),
+
+                    // --- Sign In Button ---
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                context.read<LoginAuthBloc>().add(
+                                      LoginAuthEvent.login(
+                                        identifier: _identifierController.text.trim(),
+                                        password: _passwordController.text.trim(),
+                                      ),
+                                    );
+                              },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: kPrimaryColor,
+                          padding: EdgeInsets.symmetric(vertical: 16.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                        ),
+                        child: isLoading
+                            ? SizedBox(
+                                height: 22.w,
+                                width: 22.w,
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.black,
+                                ),
+                              )
+                            : Text(
+                                'Sign In',
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                      ),
+                    ),
+                    SizedBox(height: 40.h),
+
+                    // --- Sign Up link ---
+                    Center(
+                      child: RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            color: kSecondaryTextColor,
+                            fontSize: 14.sp,
+                          ),
+                          children: [
+                            const TextSpan(text: "Don't have an account? "),
+                            TextSpan(
+                              text: 'Sign up',
+                              style: TextStyle(
+                                color: kPrimaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () => context.go('/register'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 20.h),
+                  ],
                 ),
-                SizedBox(height: AppDimens.spaceXXL),
-
-                EmailField(controller: _emailController),
-                SizedBox(height: AppDimens.spaceM),
-                PasswordField(
-                  controller: _passwordController,
-                  obscureNotifier: _obscurePasswordNotifier,
-                  toggleCallback: _togglePasswordVisibility,
-                ),
-
-                SizedBox(height: AppDimens.spaceL),
-                AuthButton(
-                  text: isLoading ? 'Loading...' : AppStrings.login,
-                  onPressed: isLoading ? null : () => _onLoginPressed(context),
-                ),
-
-                SizedBox(height: AppDimens.spaceL),
-                const OrDivider(),
-                SizedBox(height: AppDimens.spaceL),
-                const SocialLoginButton(),
-                SizedBox(height: AppDimens.spaceXXL),
-                SignUpLink(recognizer: _signUpTapRecognizer),
-                SizedBox(height: AppDimens.spaceXL),
-              ],
+              ),
             ),
-          );
-        },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String hint,
+    required bool obscureText,
+    Widget? suffixIcon,
+  }) {
+    return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
+      style: TextStyle(color: kPrimaryTextColor, fontSize: 16.sp),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(color: kSecondaryTextColor),
+        filled: true,
+        fillColor: kTextFieldColor,
+        suffixIcon: suffixIcon,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
+        contentPadding: EdgeInsets.symmetric(
+          vertical: 16.h,
+          horizontal: 20.w,
+        ),
       ),
     );
   }

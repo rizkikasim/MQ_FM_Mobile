@@ -1,12 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
-// 🧱 Auth Blocs
+// 🧱 Admin Auth Blocs
 import 'package:mq_apps/application/auth/admin/admin_auth_bloc/me_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/login_admin_auth_bloc/login_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/logout_admin_auth.bloc/logout_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/update_admin_auth_bloc/update_admin_auth_bloc.dart';
 import 'package:mq_apps/application/auth/admin/register_admin_auth_bloc/register_admin_auth_bloc.dart';
+
+// 🧱 User Auth Blocs
+import 'package:mq_apps/application/auth/user/register_auth_bloc/register_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/login_auth_bloc/login_auth_bloc.dart';
 
 // 🧩 Category Blocs
 import 'package:mq_apps/application/podcast/category/create_admin_category_bloc/create_admin_category_bloc.dart';
@@ -18,6 +22,10 @@ import 'package:mq_apps/domain/data/remotes/auth/admin/admin_register_auth_api_s
 import 'package:mq_apps/domain/data/remotes/auth/admin/admin_me_auth_api_service.dart';
 import 'package:mq_apps/domain/data/remotes/auth/admin/admin_update_auth_api_service.dart';
 import 'package:mq_apps/domain/data/remotes/auth/admin/admin_logout_auth_api_service.dart';
+
+// 🌐 User API Service
+import 'package:mq_apps/domain/data/remotes/auth/user/auth_api_service.dart';
+
 import 'package:mq_apps/domain/data/remotes/prayer/prayer_api_service.dart';
 import 'package:mq_apps/domain/data/remotes/podcast/category/admin/create_admin_category_api_service.dart';
 import 'package:mq_apps/domain/data/remotes/podcast/category/admin/admin_category_api_service.dart';
@@ -28,6 +36,10 @@ import 'package:mq_apps/domain/repository/auth/admin/logout_admin_admin_reposito
 import 'package:mq_apps/domain/repository/auth/admin/register_admin_auth_repositories.dart';
 import 'package:mq_apps/domain/repository/auth/admin/me_admin_auth_repositories.dart';
 import 'package:mq_apps/domain/repository/auth/admin/update_admin_auth_repositories.dart';
+
+// 🧭 Unified User Repository
+import 'package:mq_apps/domain/repository/auth/user/auth_repositories.dart';
+
 import 'package:mq_apps/domain/repository/podcast/category/create_category_admin_repositories.dart';
 import 'package:mq_apps/domain/repository/podcast/category/category_admin_repositories.dart';
 
@@ -37,6 +49,10 @@ import 'package:mq_apps/infrastructure/interface/auth/admin/i_register_admin_aut
 import 'package:mq_apps/infrastructure/interface/auth/admin/i_me_admin_auth_repositories.dart';
 import 'package:mq_apps/infrastructure/interface/auth/admin/i_update_admin_auth_repositories.dart';
 import 'package:mq_apps/infrastructure/interface/auth/admin/i_logout_admin_auth_repositories.dart';
+
+// 🧩 Unified User Interface
+import 'package:mq_apps/infrastructure/interface/auth/user/i_auth.dart';
+
 import 'package:mq_apps/infrastructure/interface/podcast/category/i_create_category_admin_repositories.dart';
 import 'package:mq_apps/infrastructure/interface/podcast/category/i_category_admin_repositories.dart';
 
@@ -58,57 +74,58 @@ Future<void> initializeDependencies() async {
 
   locator.registerLazySingleton(() => AppRouter());
 
-  // 🔹 API Services
+  // 🔹 Admin API Services
   locator.registerLazySingleton<AdminLoginAuthApiService>(
     () => AdminLoginAuthApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
   locator.registerLazySingleton<AdminRegisterAuthApiService>(
     () => AdminRegisterAuthApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
   locator.registerLazySingleton<AdminMeAuthApiService>(
     () => AdminMeAuthApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
   locator.registerLazySingleton<AdminUpdateAuthApiService>(
     () => AdminUpdateAuthApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
   locator.registerLazySingleton<AdminLogoutAuthApiService>(
     () => AdminLogoutAuthApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
 
+  // 🔹 Other API Services
   locator.registerLazySingleton<PrayerApiService>(
     () => PrayerApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
-  // ✅ Category API Services
   locator.registerLazySingleton<CreateAdminCategoryApiService>(
     () => CreateAdminCategoryApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
-
   locator.registerLazySingleton<AdminCategoryApiService>(
     () => AdminCategoryApiService(
       locator.get<Dio>(instanceName: 'AuthorizedClient'),
     ),
   );
 
-  // 🔹 Auth Repositories + Blocs
+  // ✅ Unified User Auth API Service
+  locator.registerLazySingleton<AuthApiService>(
+    () => AuthApiService(
+      locator.get<Dio>(instanceName: 'AuthorizedClient'),
+    ),
+  );
+
+  // 🔹 Admin Repositories + Blocs
   locator.registerLazySingleton<ILoginAdminAuthRepository>(
     () => LoginAdminAuthRepository(),
   );
@@ -144,7 +161,7 @@ Future<void> initializeDependencies() async {
     () => LogoutAdminAuthBloc(locator<ILogoutAdminAuthRepository>()),
   );
 
-  // ✅ Category Repository & Bloc: Create
+  // ✅ Category Repositories & Blocs
   locator.registerLazySingleton<ICreateCategoryAdminRepository>(
     () => CreateCategoryAdminRepository(),
   );
@@ -152,11 +169,22 @@ Future<void> initializeDependencies() async {
     () => CreateAdminCategoryBloc(locator<ICreateCategoryAdminRepository>()),
   );
 
-  // ✅ Category Repository & Bloc: Get All
   locator.registerLazySingleton<ICategoryAdminRepository>(
     () => CategoryAdminRepository(),
   );
   locator.registerFactory(
     () => AdminCategoryBloc(locator<ICategoryAdminRepository>()),
+  );
+
+  // 🧱 Unified User Auth Repository + Blocs
+  locator.registerLazySingleton<IAuthRepository>(
+    () => AuthRepository(),
+  );
+
+  locator.registerFactory(
+    () => RegisterAuthBloc(locator<IAuthRepository>()),
+  );
+  locator.registerFactory(
+    () => LoginAuthBloc(locator<IAuthRepository>()),
   );
 }

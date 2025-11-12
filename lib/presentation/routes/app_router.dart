@@ -18,6 +18,10 @@ import 'package:mq_apps/presentation/core/components/onboarding/onboarding.dart'
 // ✅ PROFILE SCREENS
 import 'package:mq_apps/presentation/core/components/profile/edit/edit_screen.dart';
 import 'package:mq_apps/presentation/core/components/profile/category/category_screen.dart';
+import 'package:mq_apps/presentation/core/shared/app_shell.dart';
+
+// ✅ HOME SCREEN
+import 'package:mq_apps/presentation/home/home.dart';
 
 import 'app_router_path.dart';
 
@@ -55,13 +59,6 @@ class AppRouter {
         builder: (context, state) => const RegisterScreen(),
       ),
 
-      // 🟢 Bottom Navigation
-      GoRoute(
-        path: RoutePaths.bottomNavBar,
-        name: 'bottom',
-        builder: (context, state) => const BottomNavBar(),
-      ),
-
       // 🟢 Edit Profile
       GoRoute(
         path: RoutePaths.editProfile,
@@ -69,15 +66,23 @@ class AppRouter {
         builder: (context, state) => const EditProfileScreen(),
       ),
 
-      // 🟢 Category Screen (dengan parameter)
+      // 🟢 Category Detail (dengan parameter)
+      GoRoute(
+        path: RoutePaths.createCategory,
+        name: 'createCategory',
+        builder: (context, state) {
+          final category = state.extra as AdminCategoryItem?;
+          return DetailCategoryScreen(category: category);
+        },
+      ),
+
+// 🟢 AppShell (root parent)
 GoRoute(
-  path: RoutePaths.createCategory,
-  name: 'createCategory',
-  builder: (context, state) {
-    final category = state.extra as AdminCategoryItem?;
-    return DetailCategoryScreen(category: category);
-  },
+  path: '/app',
+  name: 'appShell',
+  builder: (context, state) => const AppShell(),
 ),
+
     ],
   );
 }

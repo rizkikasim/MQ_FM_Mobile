@@ -6,4 +6,5 @@ class RoutePaths {
   static const bottomNavBar = '/bottomNavBar';
   static const editProfile = '/editProfile';
   static const String createCategory = '/create-category';
+  static const appShell = '/app'; // ✅ tambahkan ini
 }

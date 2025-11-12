@@ -1,112 +1,162 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mq_apps/presentation/core/components/onboarding/onboarding_auth_checker.dart';
-import 'package:mq_apps/presentation/core/components/onboarding/onboarding_page.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:mq_apps/domain/core/constant/preference_constants.dart';
+import 'package:mq_apps/domain/core/helper/preference_helper.dart';
 
-
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
+  Future<bool> _checkAuthToken() async {
+    final token = await getStringFromPreference(
+      key: PreferenceConstants.accessToken,
+    );
 
-class _OnboardingScreenState extends State<OnboardingScreen>
-    with SingleTickerProviderStateMixin {
-  late PageController _pageController;
-  late AnimationController _animationController;
-  int _currentPageIndex = 0;
-  final Duration _storyDuration = const Duration(seconds: 5);
-
-  final List<Map<String, String>> onboardingData = [
-    {
-      "image": "assets/images/img_mosque_onboarding.png",
-      "title1": "Your Guide for",
-      "title2": "Sacred Journeys",
-      "subtitle":
-          "Siraj will leads you through every steps of your Umrah and Hajj experience",
-    },
-    {
-      "image": "assets/images/img_mosque_onboarding.png",
-      "title1": "Discover Peace",
-      "title2": "in Holy Places",
-      "subtitle": "Find tranquility and guidance in the Prophet's city.",
-    },
-    {
-      "image": "assets/images/img_mosque_onboarding.png",
-      "title1": "Start Your",
-      "title2": "Blessed Path",
-      "subtitle": "Let's begin this journey together. Yuk, Mulai!",
-    },
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-    _animationController =
-        AnimationController(vsync: this, duration: _storyDuration)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed) _onNextPage();
-          });
-
-    _startAnimation();
-    checkAuthAndRedirect(context);
-  }
-
-  void _startAnimation() {
-    _animationController
-      ..stop()
-      ..reset()
-      ..forward();
-  }
-
-  void _onNextPage() {
-    if (_currentPageIndex < onboardingData.length - 1) {
-      _currentPageIndex++;
-      _pageController.jumpToPage(_currentPageIndex);
-    } else {
-      _animationController.stop();
+    if (token != null && token.isNotEmpty) {
+      final isExpired = JwtDecoder.isExpired(token);
+      if (!isExpired) return true; // token masih valid
+      await removeAllValuesPreference(); // kalau expired
     }
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    _animationController.dispose();
-    super.dispose();
+    return false;
   }
 
   @override
   Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _checkAuthToken(),
+      builder: (context, snapshot) {
+        // masih loading → splash kecil
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            backgroundColor: Colors.black,
+            body: Center(
+              child: CircularProgressIndicator(color: Colors.yellow),
+            ),
+          );
+        }
+
+        // kalau token valid → langsung ke dashboard
+        if (snapshot.hasData && snapshot.data == true) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            context.go('/app');
+          });
+          return const SizedBox.shrink(); // gak render onboarding
+        }
+
+        // kalau gak ada token atau expired → tampilkan onboarding
+        return _OnboardingContent();
+      },
+    );
+  }
+}
+
+class _OnboardingContent extends StatelessWidget {
+  final Color kPrimaryColor = const Color(0xFFFFD600);
+
+  const _OnboardingContent();
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
+      backgroundColor: Colors.black,
+      body: Column(
         children: [
-          PageView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            controller: _pageController,
-            itemCount: onboardingData.length,
-            onPageChanged: (index) {
-              setState(() => _currentPageIndex = index);
-              if (index < onboardingData.length) _startAnimation();
-            },
-            itemBuilder: (context, index) {
-              final data = onboardingData[index];
-              return OnboardingPage(
-                image: data['image']!,
-                title1: data['title1']!,
-                title2: data['title2']!,
-                subtitle: data['subtitle']!,
-                pageIndex: index,
-                currentPageIndex: _currentPageIndex,
-                controller: _animationController,
-                totalPage: onboardingData.length,
-              );
-            },
+          const Spacer(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
+            child: Column(
+              children: [
+                Text(
+                  "Login MQFM Now",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 32.h),
+                _LoginButton(
+                  text: "Login With Email",
+                  icon: Icons.mail,
+                  iconColor: Colors.red,
+                  onPressed: () => context.go('/login'),
+                ),
+                SizedBox(height: 16.h),
+                _LoginButton(
+                  text: "Login With Google",
+                  icon: FontAwesomeIcons.google,
+                  onPressed: () {},
+                ),
+                SizedBox(height: 16.h),
+                _LoginButton(
+                  text: "Login as Guest",
+                  icon: Icons.person,
+                  iconColor: Colors.orange.shade700,
+                  onPressed: () => context.go('/app'),
+                ),
+              ],
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _LoginButton extends StatelessWidget {
+  const _LoginButton({
+    required this.text,
+    required this.icon,
+    this.iconColor,
+    required this.onPressed,
+  });
+
+  final String text;
+  final IconData icon;
+  final Color? iconColor;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(10.r),
+      clipBehavior: Clip.hardEdge,
+      child: InkWell(
+        onTap: onPressed,
+        splashColor: Colors.grey.withOpacity(0.2),
+        highlightColor: Colors.transparent,
+        child: SizedBox(
+          width: double.infinity,
+          height: 55.h,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(left: 20.w),
+                child: Icon(
+                  icon,
+                  color: iconColor ?? Colors.black,
+                  size: 24.sp,
+                ),
+              ),
+              Text(
+                text,
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(right: 20.w),
+                child: const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
