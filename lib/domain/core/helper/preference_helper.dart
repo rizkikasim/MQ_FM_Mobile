@@ -96,3 +96,18 @@ Future<void> removePreference({required String key}) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.remove(key);
 }
+
+/// 💾 Save String (consisten dengan naming lu)
+Future<void> saveStringPreference({
+  required String key,
+  required String value,
+}) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(key, value);
+}
+
+/// 🧹 Clear ALL preferences (dipakai saat logout)
+Future<void> clearPreferences() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.clear();
+}

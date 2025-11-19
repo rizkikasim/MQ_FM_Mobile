@@ -15,6 +15,7 @@ _$UserAuthDtoImpl _$$UserAuthDtoImplFromJson(Map<String, dynamic> json) =>
           : UserDataDto.fromJson(json['data'] as Map<String, dynamic>),
       timestamp: json['timestamp'] as String?,
       traceId: json['trace_id'] as String?,
+      adminId: (json['admin_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$UserAuthDtoImplToJson(_$UserAuthDtoImpl instance) =>
@@ -24,6 +25,7 @@ Map<String, dynamic> _$$UserAuthDtoImplToJson(_$UserAuthDtoImpl instance) =>
       'data': instance.data,
       'timestamp': instance.timestamp,
       'trace_id': instance.traceId,
+      'admin_id': instance.adminId,
     };
 
 _$UserDataDtoImpl _$$UserDataDtoImplFromJson(Map<String, dynamic> json) =>
@@ -75,4 +77,24 @@ Map<String, dynamic> _$$ProfileThemeDtoImplToJson(
       'background_top': instance.backgroundTop,
       'background_down': instance.backgroundDown,
       'text_color': instance.textColor,
+    };
+
+_$LogoutResponseDtoImpl _$$LogoutResponseDtoImplFromJson(
+        Map<String, dynamic> json) =>
+    _$LogoutResponseDtoImpl(
+      status: (json['status'] as num?)?.toInt(),
+      message: json['message'] as String?,
+      timestamp: json['timestamp'] as String?,
+      adminId: (json['admin_id'] as num?)?.toInt(),
+      traceId: json['trace_id'] as String?,
+    );
+
+Map<String, dynamic> _$$LogoutResponseDtoImplToJson(
+        _$LogoutResponseDtoImpl instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'message': instance.message,
+      'timestamp': instance.timestamp,
+      'admin_id': instance.adminId,
+      'trace_id': instance.traceId,
     };

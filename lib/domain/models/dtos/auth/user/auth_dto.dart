@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mq_apps/domain/core/entities/logout_response.dart';
 import 'package:mq_apps/infrastructure/entities/auth/user/auth.dart';
 import 'package:mq_apps/infrastructure/entities/auth/user/profile_theme.dart';
 
@@ -15,6 +16,9 @@ class UserAuthDto with _$UserAuthDto {
     UserDataDto? data,
     String? timestamp,
     @JsonKey(name: 'trace_id') String? traceId,
+
+    // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE RESPONSE
+    @JsonKey(name: 'admin_id') int? adminId,
   }) = _UserAuthDto;
 
   factory UserAuthDto.fromJson(Map<String, dynamic> json) =>
@@ -26,6 +30,7 @@ class UserAuthDto with _$UserAuthDto {
         data: data?.toDomain(),
         timestamp: timestamp,
         traceId: traceId,
+        adminId: adminId,
       );
 }
 
@@ -84,5 +89,29 @@ class ProfileThemeDto with _$ProfileThemeDto {
         backgroundTop: backgroundTop,
         backgroundDown: backgroundDown,
         textColor: textColor,
+      );
+}
+
+@freezed
+class LogoutResponseDto with _$LogoutResponseDto {
+  const LogoutResponseDto._();
+
+  const factory LogoutResponseDto({
+    int? status,
+    String? message,
+    String? timestamp,
+    @JsonKey(name: 'admin_id') int? adminId,
+    @JsonKey(name: 'trace_id') String? traceId,
+  }) = _LogoutResponseDto;
+
+  factory LogoutResponseDto.fromJson(Map<String, dynamic> json) =>
+      _$LogoutResponseDtoFromJson(json);
+
+  LogoutResponse toDomain() => LogoutResponse(
+        status: status,
+        message: message,
+        timestamp: timestamp,
+        adminId: adminId,
+        traceId: traceId,
       );
 }

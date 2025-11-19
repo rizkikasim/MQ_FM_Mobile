@@ -8,15 +8,20 @@ part 'auth_api_service.g.dart';
 abstract class AuthApiService {
   factory AuthApiService(Dio dio, {String? baseUrl}) = _AuthApiService;
 
-  /// 🔹 Register user
   @POST('/auth/user/register')
-  Future<HttpResponse<UserAuthDto>> userRegister(
-    @Body() Map<String, dynamic> body,
-  );
+  Future<UserAuthDto> userRegister(@Body() Map<String, dynamic> body);
 
-  /// 🔹 Login user
   @POST('/auth/user/login')
-  Future<HttpResponse<UserAuthDto>> userLogin(
-    @Body() Map<String, dynamic> body,
-  );
+  Future<UserAuthDto> userLogin(@Body() Map<String, dynamic> body);
+
+  @POST('/auth/user/logout')
+  Future<LogoutResponseDto> userLogout();
+
+  // 🔥🔥🔥 UPDATE PROFILE DENGAN MULTIPART
+  @MultiPart()
+  @POST('/auth/user/update')
+  Future<UserAuthDto> userUpdate(@Body() FormData body);
+
+  @GET('/auth/user/me')
+  Future<UserAuthDto> userMe();
 }

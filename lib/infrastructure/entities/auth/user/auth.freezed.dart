@@ -25,7 +25,10 @@ mixin _$UserAuth {
   UserData? get data => throw _privateConstructorUsedError;
   String? get timestamp => throw _privateConstructorUsedError;
   @JsonKey(name: 'trace_id')
-  String? get traceId => throw _privateConstructorUsedError;
+  String? get traceId =>
+      throw _privateConstructorUsedError; // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE
+  @JsonKey(name: 'admin_id')
+  int? get adminId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -43,7 +46,8 @@ abstract class $UserAuthCopyWith<$Res> {
       String? message,
       UserData? data,
       String? timestamp,
-      @JsonKey(name: 'trace_id') String? traceId});
+      @JsonKey(name: 'trace_id') String? traceId,
+      @JsonKey(name: 'admin_id') int? adminId});
 
   $UserDataCopyWith<$Res>? get data;
 }
@@ -66,6 +70,7 @@ class _$UserAuthCopyWithImpl<$Res, $Val extends UserAuth>
     Object? data = freezed,
     Object? timestamp = freezed,
     Object? traceId = freezed,
+    Object? adminId = freezed,
   }) {
     return _then(_value.copyWith(
       status: freezed == status
@@ -88,6 +93,10 @@ class _$UserAuthCopyWithImpl<$Res, $Val extends UserAuth>
           ? _value.traceId
           : traceId // ignore: cast_nullable_to_non_nullable
               as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 
@@ -117,7 +126,8 @@ abstract class _$$UserAuthImplCopyWith<$Res>
       String? message,
       UserData? data,
       String? timestamp,
-      @JsonKey(name: 'trace_id') String? traceId});
+      @JsonKey(name: 'trace_id') String? traceId,
+      @JsonKey(name: 'admin_id') int? adminId});
 
   @override
   $UserDataCopyWith<$Res>? get data;
@@ -139,6 +149,7 @@ class __$$UserAuthImplCopyWithImpl<$Res>
     Object? data = freezed,
     Object? timestamp = freezed,
     Object? traceId = freezed,
+    Object? adminId = freezed,
   }) {
     return _then(_$UserAuthImpl(
       status: freezed == status
@@ -161,6 +172,10 @@ class __$$UserAuthImplCopyWithImpl<$Res>
           ? _value.traceId
           : traceId // ignore: cast_nullable_to_non_nullable
               as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -173,7 +188,8 @@ class _$UserAuthImpl implements _UserAuth {
       this.message,
       this.data,
       this.timestamp,
-      @JsonKey(name: 'trace_id') this.traceId});
+      @JsonKey(name: 'trace_id') this.traceId,
+      @JsonKey(name: 'admin_id') this.adminId});
 
   factory _$UserAuthImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserAuthImplFromJson(json);
@@ -189,10 +205,14 @@ class _$UserAuthImpl implements _UserAuth {
   @override
   @JsonKey(name: 'trace_id')
   final String? traceId;
+// 🔥 KHUSUS TAMBAHAN UNTUK UPDATE
+  @override
+  @JsonKey(name: 'admin_id')
+  final int? adminId;
 
   @override
   String toString() {
-    return 'UserAuth(status: $status, message: $message, data: $data, timestamp: $timestamp, traceId: $traceId)';
+    return 'UserAuth(status: $status, message: $message, data: $data, timestamp: $timestamp, traceId: $traceId, adminId: $adminId)';
   }
 
   @override
@@ -205,13 +225,14 @@ class _$UserAuthImpl implements _UserAuth {
             (identical(other.data, data) || other.data == data) &&
             (identical(other.timestamp, timestamp) ||
                 other.timestamp == timestamp) &&
-            (identical(other.traceId, traceId) || other.traceId == traceId));
+            (identical(other.traceId, traceId) || other.traceId == traceId) &&
+            (identical(other.adminId, adminId) || other.adminId == adminId));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, status, message, data, timestamp, traceId);
+  int get hashCode => Object.hash(
+      runtimeType, status, message, data, timestamp, traceId, adminId);
 
   @JsonKey(ignore: true)
   @override
@@ -233,7 +254,8 @@ abstract class _UserAuth implements UserAuth {
       final String? message,
       final UserData? data,
       final String? timestamp,
-      @JsonKey(name: 'trace_id') final String? traceId}) = _$UserAuthImpl;
+      @JsonKey(name: 'trace_id') final String? traceId,
+      @JsonKey(name: 'admin_id') final int? adminId}) = _$UserAuthImpl;
 
   factory _UserAuth.fromJson(Map<String, dynamic> json) =
       _$UserAuthImpl.fromJson;
@@ -249,6 +271,9 @@ abstract class _UserAuth implements UserAuth {
   @override
   @JsonKey(name: 'trace_id')
   String? get traceId;
+  @override // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE
+  @JsonKey(name: 'admin_id')
+  int? get adminId;
   @override
   @JsonKey(ignore: true)
   _$$UserAuthImplCopyWith<_$UserAuthImpl> get copyWith =>

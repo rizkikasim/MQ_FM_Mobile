@@ -5,6 +5,7 @@ class PreferenceConstants {
   static const isLoggedIn = "IS_LOGGED_IN";
   static const userId = "USER_ID";
   static const username = "USERNAME";
+  static const email = "EMAIL";            // ← DITAMBAHKAN
   static const password = "PASSWORD";
 
   // 🎨 UI & settings

@@ -12,6 +12,9 @@ class UserAuth with _$UserAuth {
     UserData? data,
     String? timestamp,
     @JsonKey(name: 'trace_id') String? traceId,
+
+    // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE
+    @JsonKey(name: 'admin_id') int? adminId,
   }) = _UserAuth;
 
   factory UserAuth.fromJson(Map<String, dynamic> json) =>

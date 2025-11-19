@@ -7,4 +7,5 @@ class RoutePaths {
   static const editProfile = '/editProfile';
   static const String createCategory = '/create-category';
   static const appShell = '/app'; // ✅ tambahkan ini
+  static const profileSetting = "/profile-setting";
 }

@@ -30,66 +30,78 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<LoginAuthBloc, LoginAuthState>(
       listener: (context, state) async {
-        await state.maybeWhen(
-          loadSuccess: (UserAuth data) async {
-            final d = data.data;
-            final token = d?.token ?? '';
-            final username = d?.username ?? '';
+await state.maybeWhen(
+  loadSuccess: (UserAuth data) async {
+    final d = data.data;
+    final token = d?.token ?? '';
+    final username = d?.username ?? '';
 
-            if (token.isNotEmpty) {
-              await addStringToPreference(
-                key: PreferenceConstants.accessToken,
-                value: token,
-              );
-            }
+    // 🆕 Tambahan ambil email
+    final email = d?.email ?? '';
 
-            if (username.isNotEmpty) {
-              await addStringToPreference(
-                key: PreferenceConstants.username,
-                value: username,
-              );
-            }
+    if (token.isNotEmpty) {
+      await addStringToPreference(
+        key: PreferenceConstants.accessToken,
+        value: token,
+      );
+    }
 
-            final theme = d?.profileTheme;
-            if (theme != null) {
-              await addStringToPreference(
-                key: PreferenceConstants.profileInitial,
-                value: theme.initial ?? '',
-              );
-              await addStringToPreference(
-                key: PreferenceConstants.profilePrimaryColor,
-                value: theme.primaryColor ?? '',
-              );
-              await addStringToPreference(
-                key: PreferenceConstants.profileBackgroundTop,
-                value: theme.backgroundTop ?? '',
-              );
-              await addStringToPreference(
-                key: PreferenceConstants.profileBackgroundDown,
-                value: theme.backgroundDown ?? '',
-              );
-              await addStringToPreference(
-                key: PreferenceConstants.profileTextColor,
-                value: theme.textColor ?? '',
-              );
-            }
+    if (username.isNotEmpty) {
+      await addStringToPreference(
+        key: PreferenceConstants.username,
+        value: username,
+      );
+    }
 
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('✅ Welcome back, $username!')),
-            );
+    // 🆕 SIMPAN EMAIL
+    if (email.isNotEmpty) {
+      await addStringToPreference(
+        key: PreferenceConstants.email,
+        value: email,
+      );
+    }
 
-            await Future.delayed(const Duration(milliseconds: 300));
-            if (context.mounted) context.go('/app');
-          },
-          loadFailure: (Failure failure) async {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('❌ ${failure.message ?? "Login gagal"}'),
-              ),
-            );
-          },
-          orElse: () async {},
-        );
+    final theme = d?.profileTheme;
+    if (theme != null) {
+      await addStringToPreference(
+        key: PreferenceConstants.profileInitial,
+        value: theme.initial ?? '',
+      );
+      await addStringToPreference(
+        key: PreferenceConstants.profilePrimaryColor,
+        value: theme.primaryColor ?? '',
+      );
+      await addStringToPreference(
+        key: PreferenceConstants.profileBackgroundTop,
+        value: theme.backgroundTop ?? '',
+      );
+      await addStringToPreference(
+        key: PreferenceConstants.profileBackgroundDown,
+        value: theme.backgroundDown ?? '',
+      );
+      await addStringToPreference(
+        key: PreferenceConstants.profileTextColor,
+        value: theme.textColor ?? '',
+      );
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('✅ Welcome back, $username!')),
+    );
+
+    await Future.delayed(const Duration(milliseconds: 300));
+    if (context.mounted) context.go('/app');
+  },
+  loadFailure: (Failure failure) async {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('❌ ${failure.message ?? "Login gagal"}'),
+      ),
+    );
+  },
+  orElse: () async {},
+);
+
       },
       builder: (context, state) {
         final isLoading = state.maybeWhen(

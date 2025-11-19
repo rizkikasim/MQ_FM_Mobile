@@ -25,7 +25,10 @@ mixin _$UserAuthDto {
   UserDataDto? get data => throw _privateConstructorUsedError;
   String? get timestamp => throw _privateConstructorUsedError;
   @JsonKey(name: 'trace_id')
-  String? get traceId => throw _privateConstructorUsedError;
+  String? get traceId =>
+      throw _privateConstructorUsedError; // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE RESPONSE
+  @JsonKey(name: 'admin_id')
+  int? get adminId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -44,7 +47,8 @@ abstract class $UserAuthDtoCopyWith<$Res> {
       String? message,
       UserDataDto? data,
       String? timestamp,
-      @JsonKey(name: 'trace_id') String? traceId});
+      @JsonKey(name: 'trace_id') String? traceId,
+      @JsonKey(name: 'admin_id') int? adminId});
 
   $UserDataDtoCopyWith<$Res>? get data;
 }
@@ -67,6 +71,7 @@ class _$UserAuthDtoCopyWithImpl<$Res, $Val extends UserAuthDto>
     Object? data = freezed,
     Object? timestamp = freezed,
     Object? traceId = freezed,
+    Object? adminId = freezed,
   }) {
     return _then(_value.copyWith(
       status: freezed == status
@@ -89,6 +94,10 @@ class _$UserAuthDtoCopyWithImpl<$Res, $Val extends UserAuthDto>
           ? _value.traceId
           : traceId // ignore: cast_nullable_to_non_nullable
               as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 
@@ -118,7 +127,8 @@ abstract class _$$UserAuthDtoImplCopyWith<$Res>
       String? message,
       UserDataDto? data,
       String? timestamp,
-      @JsonKey(name: 'trace_id') String? traceId});
+      @JsonKey(name: 'trace_id') String? traceId,
+      @JsonKey(name: 'admin_id') int? adminId});
 
   @override
   $UserDataDtoCopyWith<$Res>? get data;
@@ -140,6 +150,7 @@ class __$$UserAuthDtoImplCopyWithImpl<$Res>
     Object? data = freezed,
     Object? timestamp = freezed,
     Object? traceId = freezed,
+    Object? adminId = freezed,
   }) {
     return _then(_$UserAuthDtoImpl(
       status: freezed == status
@@ -162,6 +173,10 @@ class __$$UserAuthDtoImplCopyWithImpl<$Res>
           ? _value.traceId
           : traceId // ignore: cast_nullable_to_non_nullable
               as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -174,7 +189,8 @@ class _$UserAuthDtoImpl extends _UserAuthDto {
       this.message,
       this.data,
       this.timestamp,
-      @JsonKey(name: 'trace_id') this.traceId})
+      @JsonKey(name: 'trace_id') this.traceId,
+      @JsonKey(name: 'admin_id') this.adminId})
       : super._();
 
   factory _$UserAuthDtoImpl.fromJson(Map<String, dynamic> json) =>
@@ -191,10 +207,14 @@ class _$UserAuthDtoImpl extends _UserAuthDto {
   @override
   @JsonKey(name: 'trace_id')
   final String? traceId;
+// 🔥 KHUSUS TAMBAHAN UNTUK UPDATE RESPONSE
+  @override
+  @JsonKey(name: 'admin_id')
+  final int? adminId;
 
   @override
   String toString() {
-    return 'UserAuthDto(status: $status, message: $message, data: $data, timestamp: $timestamp, traceId: $traceId)';
+    return 'UserAuthDto(status: $status, message: $message, data: $data, timestamp: $timestamp, traceId: $traceId, adminId: $adminId)';
   }
 
   @override
@@ -207,13 +227,14 @@ class _$UserAuthDtoImpl extends _UserAuthDto {
             (identical(other.data, data) || other.data == data) &&
             (identical(other.timestamp, timestamp) ||
                 other.timestamp == timestamp) &&
-            (identical(other.traceId, traceId) || other.traceId == traceId));
+            (identical(other.traceId, traceId) || other.traceId == traceId) &&
+            (identical(other.adminId, adminId) || other.adminId == adminId));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, status, message, data, timestamp, traceId);
+  int get hashCode => Object.hash(
+      runtimeType, status, message, data, timestamp, traceId, adminId);
 
   @JsonKey(ignore: true)
   @override
@@ -235,7 +256,8 @@ abstract class _UserAuthDto extends UserAuthDto {
       final String? message,
       final UserDataDto? data,
       final String? timestamp,
-      @JsonKey(name: 'trace_id') final String? traceId}) = _$UserAuthDtoImpl;
+      @JsonKey(name: 'trace_id') final String? traceId,
+      @JsonKey(name: 'admin_id') final int? adminId}) = _$UserAuthDtoImpl;
   const _UserAuthDto._() : super._();
 
   factory _UserAuthDto.fromJson(Map<String, dynamic> json) =
@@ -252,6 +274,9 @@ abstract class _UserAuthDto extends UserAuthDto {
   @override
   @JsonKey(name: 'trace_id')
   String? get traceId;
+  @override // 🔥 KHUSUS TAMBAHAN UNTUK UPDATE RESPONSE
+  @JsonKey(name: 'admin_id')
+  int? get adminId;
   @override
   @JsonKey(ignore: true)
   _$$UserAuthDtoImplCopyWith<_$UserAuthDtoImpl> get copyWith =>
@@ -872,5 +897,237 @@ abstract class _ProfileThemeDto extends ProfileThemeDto {
   @override
   @JsonKey(ignore: true)
   _$$ProfileThemeDtoImplCopyWith<_$ProfileThemeDtoImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LogoutResponseDto _$LogoutResponseDtoFromJson(Map<String, dynamic> json) {
+  return _LogoutResponseDto.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LogoutResponseDto {
+  int? get status => throw _privateConstructorUsedError;
+  String? get message => throw _privateConstructorUsedError;
+  String? get timestamp => throw _privateConstructorUsedError;
+  @JsonKey(name: 'admin_id')
+  int? get adminId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'trace_id')
+  String? get traceId => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $LogoutResponseDtoCopyWith<LogoutResponseDto> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LogoutResponseDtoCopyWith<$Res> {
+  factory $LogoutResponseDtoCopyWith(
+          LogoutResponseDto value, $Res Function(LogoutResponseDto) then) =
+      _$LogoutResponseDtoCopyWithImpl<$Res, LogoutResponseDto>;
+  @useResult
+  $Res call(
+      {int? status,
+      String? message,
+      String? timestamp,
+      @JsonKey(name: 'admin_id') int? adminId,
+      @JsonKey(name: 'trace_id') String? traceId});
+}
+
+/// @nodoc
+class _$LogoutResponseDtoCopyWithImpl<$Res, $Val extends LogoutResponseDto>
+    implements $LogoutResponseDtoCopyWith<$Res> {
+  _$LogoutResponseDtoCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? status = freezed,
+    Object? message = freezed,
+    Object? timestamp = freezed,
+    Object? adminId = freezed,
+    Object? traceId = freezed,
+  }) {
+    return _then(_value.copyWith(
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      timestamp: freezed == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      traceId: freezed == traceId
+          ? _value.traceId
+          : traceId // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$LogoutResponseDtoImplCopyWith<$Res>
+    implements $LogoutResponseDtoCopyWith<$Res> {
+  factory _$$LogoutResponseDtoImplCopyWith(_$LogoutResponseDtoImpl value,
+          $Res Function(_$LogoutResponseDtoImpl) then) =
+      __$$LogoutResponseDtoImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {int? status,
+      String? message,
+      String? timestamp,
+      @JsonKey(name: 'admin_id') int? adminId,
+      @JsonKey(name: 'trace_id') String? traceId});
+}
+
+/// @nodoc
+class __$$LogoutResponseDtoImplCopyWithImpl<$Res>
+    extends _$LogoutResponseDtoCopyWithImpl<$Res, _$LogoutResponseDtoImpl>
+    implements _$$LogoutResponseDtoImplCopyWith<$Res> {
+  __$$LogoutResponseDtoImplCopyWithImpl(_$LogoutResponseDtoImpl _value,
+      $Res Function(_$LogoutResponseDtoImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? status = freezed,
+    Object? message = freezed,
+    Object? timestamp = freezed,
+    Object? adminId = freezed,
+    Object? traceId = freezed,
+  }) {
+    return _then(_$LogoutResponseDtoImpl(
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      timestamp: freezed == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String?,
+      adminId: freezed == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      traceId: freezed == traceId
+          ? _value.traceId
+          : traceId // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LogoutResponseDtoImpl extends _LogoutResponseDto {
+  const _$LogoutResponseDtoImpl(
+      {this.status,
+      this.message,
+      this.timestamp,
+      @JsonKey(name: 'admin_id') this.adminId,
+      @JsonKey(name: 'trace_id') this.traceId})
+      : super._();
+
+  factory _$LogoutResponseDtoImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LogoutResponseDtoImplFromJson(json);
+
+  @override
+  final int? status;
+  @override
+  final String? message;
+  @override
+  final String? timestamp;
+  @override
+  @JsonKey(name: 'admin_id')
+  final int? adminId;
+  @override
+  @JsonKey(name: 'trace_id')
+  final String? traceId;
+
+  @override
+  String toString() {
+    return 'LogoutResponseDto(status: $status, message: $message, timestamp: $timestamp, adminId: $adminId, traceId: $traceId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LogoutResponseDtoImpl &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.timestamp, timestamp) ||
+                other.timestamp == timestamp) &&
+            (identical(other.adminId, adminId) || other.adminId == adminId) &&
+            (identical(other.traceId, traceId) || other.traceId == traceId));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, status, message, timestamp, adminId, traceId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LogoutResponseDtoImplCopyWith<_$LogoutResponseDtoImpl> get copyWith =>
+      __$$LogoutResponseDtoImplCopyWithImpl<_$LogoutResponseDtoImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LogoutResponseDtoImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _LogoutResponseDto extends LogoutResponseDto {
+  const factory _LogoutResponseDto(
+          {final int? status,
+          final String? message,
+          final String? timestamp,
+          @JsonKey(name: 'admin_id') final int? adminId,
+          @JsonKey(name: 'trace_id') final String? traceId}) =
+      _$LogoutResponseDtoImpl;
+  const _LogoutResponseDto._() : super._();
+
+  factory _LogoutResponseDto.fromJson(Map<String, dynamic> json) =
+      _$LogoutResponseDtoImpl.fromJson;
+
+  @override
+  int? get status;
+  @override
+  String? get message;
+  @override
+  String? get timestamp;
+  @override
+  @JsonKey(name: 'admin_id')
+  int? get adminId;
+  @override
+  @JsonKey(name: 'trace_id')
+  String? get traceId;
+  @override
+  @JsonKey(ignore: true)
+  _$$LogoutResponseDtoImplCopyWith<_$LogoutResponseDtoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

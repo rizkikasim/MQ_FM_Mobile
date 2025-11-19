@@ -1,148 +1,148 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mq_apps/application/podcast/category/admin_category_bloc/admin_category_bloc.dart';
-import 'package:mq_apps/domain/core/constant/preference_constants.dart';
-import 'package:mq_apps/domain/core/helper/preference_helper.dart';
-import 'package:mq_apps/infrastructure/entities/podcast/category/admin_categories.dart';
-import 'package:mq_apps/infrastructure/entities/podcast/category/admin_category_item.dart';
-import 'package:mq_apps/presentation/core/shared/shimmer/category_chip_shimmer.dart';
-import 'package:mq_apps/presentation/routes/app_router_path.dart';
+import 'package:mq_apps/application/podcast/category/category_bloc/category_bloc.dart';
 
-class CategoryChipUI extends StatefulWidget {
-  const CategoryChipUI({super.key});
+class CategoryChipList extends StatefulWidget {
+  final Function(String label)? onSelected;
+
+  const CategoryChipList({
+    super.key,
+    this.onSelected,
+  });
 
   @override
-  State<CategoryChipUI> createState() => _CategoryChipUIState();
+  State<CategoryChipList> createState() => _CategoryChipListState();
 }
 
-class _CategoryChipUIState extends State<CategoryChipUI> {
-  List<AdminCategoryItem> _cachedCategories = [];
+class _CategoryChipListState extends State<CategoryChipList>
+    with AutomaticKeepAliveClientMixin {
+  String? _selectedLabel;
+  bool _isFetched = false;
 
   @override
   void initState() {
     super.initState();
-    _loadCachedCategories();
-    context
-        .read<AdminCategoryBloc>()
-        .add(const AdminCategoryEvent.getAllCategories());
-  }
-
-  Future<void> _loadCachedCategories() async {
-    final cached = await getStringFromPreference(
-      key: PreferenceConstants.lastCreatedCategory,
-    );
-    if (cached != null && cached.isNotEmpty) {
-      try {
-        final List<dynamic> decoded = json.decode(cached);
-        setState(() {
-          _cachedCategories = decoded
-              .map((e) => AdminCategoryItem.fromJson(e))
-              .toList();
-        });
-      } catch (e) {
-        debugPrint("⚠️ Gagal decode cache kategori: $e");
+    // 🔹 Pastikan hanya fetch sekali saja
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_isFetched) {
+        context.read<CategoryBloc>().add(const CategoryEvent.fetchAll());
+        _isFetched = true;
       }
-    }
-  }
-
-  Future<void> _saveCategoriesToCache(List<AdminCategoryItem> categories) async {
-    await addStringToPreference(
-      key: PreferenceConstants.lastCreatedCategory,
-      value: json.encode(categories.map((e) => e.toJson()).toList()),
-    );
+    });
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AdminCategoryBloc, AdminCategoryState>(
-      listener: (context, state) async {
-        await state.maybeWhen(
-          loadSuccess: (AdminCategories data) async {
-            final items = data.categories ?? [];
-            if (items.isNotEmpty) {
-              await _saveCategoriesToCache(items);
-              if (mounted) {
-                setState(() => _cachedCategories = items);
-              }
-            }
-          },
-          orElse: () async {},
-        );
-      },
-      builder: (context, state) {
-        final isLoading = state.maybeWhen(
-          loadInProgress: () => true,
-          orElse: () => false,
-        );
+    super.build(context); // penting buat AutomaticKeepAlive jalan
+    const Color chipBg = Color(0xFF1C1C1C);
 
-        if (isLoading && _cachedCategories.isEmpty) {
-          return const CategoryChipShimmer();
-        }
+    return Padding(
+      padding: EdgeInsets.only(top: 4.h),
+      child: SizedBox(
+        height: 36.h,
+        child: BlocBuilder<CategoryBloc, CategoryState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              // 🔹 Loading skeleton
+              loadInProgress: () => ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                itemCount: 4,
+                separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                itemBuilder: (_, __) => Container(
+                  width: 90.w,
+                  decoration: BoxDecoration(
+                    color: Colors.white12,
+                    borderRadius: BorderRadius.circular(6.r),
+                  ),
+                ),
+              ),
 
-        final displayCategories = _cachedCategories.isNotEmpty
-            ? _cachedCategories
-            : state.maybeWhen(
-                loadSuccess: (AdminCategories data) => data.categories ?? [],
-                orElse: () => [],
-              );
+              // 🔹 Success
+              loadSuccess: (categories) {
+                final items = categories.data ?? [];
 
-        if (displayCategories.isEmpty) {
-          return const Center(
-            child: Text(
-              'Belum ada kategori',
-              style: TextStyle(color: Colors.white54),
-            ),
-          );
-        }
+                if (items.isEmpty) {
+                  return Center(
+                    child: Text(
+                      'Tidak ada kategori',
+                      style: TextStyle(
+                        color: Colors.white60,
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                  );
+                }
 
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const ClampingScrollPhysics(),
-          child: Row(
-            children: [
-              SizedBox(width: 16.w),
-              ...displayCategories.map((category) {
-                final name = category.name ?? 'Tanpa Nama';
-                return Padding(
-                  padding: EdgeInsets.only(right: 8.w),
-                  child: _buildCategoryChip(context, category, name),
+                return ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                  itemBuilder: (context, index) {
+                    final category = items[index];
+                    final label = category.name ?? '-';
+                    final isSelected = _selectedLabel == label;
+
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() => _selectedLabel = label);
+                        widget.onSelected?.call(label);
+
+                        // 🔥 Navigasi ke halaman detail kategori
+                        context.pushNamed(
+                          'categoryDetails',
+                          extra: {
+                            'categoryName': label,
+                            'categoryId': category.id ?? 0,
+                          },
+                        );
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          vertical: 7.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected ? Colors.white : chipBg,
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            color: isSelected ? Colors.black : Colors.white,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
+                            height: 1.1,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 );
-              }).toList(),
-              SizedBox(width: 4.w),
-            ],
-          ),
-        );
-      },
-    );
-  }
+              },
 
-  Widget _buildCategoryChip(
-      BuildContext context, AdminCategoryItem category, String label) {
-    return InkWell(
-      onTap: () {
-        // ✅ Navigate ke DetailCategoryScreen dengan membawa data
-        context.pushNamed(
-          'createCategory',
-          extra: category,
-        );
-      },
-      borderRadius: BorderRadius.circular(3.r),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
-        decoration: BoxDecoration(
-          color: const Color(0xFF363434),
-          borderRadius: BorderRadius.circular(3.r),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w500,
-          ),
+              // 🔹 Failure
+              loadFailure: (failure) => Center(
+                child: Text(
+                  'Gagal memuat kategori',
+                  style: TextStyle(
+                    color: Colors.white60,
+                    fontSize: 12.sp,
+                  ),
+                ),
+              ),
+
+              // 🔹 Default / Empty
+              orElse: () => Container(),
+            );
+          },
         ),
       ),
     );

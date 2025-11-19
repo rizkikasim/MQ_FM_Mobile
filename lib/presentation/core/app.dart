@@ -3,18 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-// 🧱 Auth Blocs
-import 'package:mq_apps/application/auth/admin/admin_auth_bloc/me_admin_auth_bloc.dart';
-import 'package:mq_apps/application/auth/admin/login_admin_auth_bloc/login_admin_auth_bloc.dart';
-import 'package:mq_apps/application/auth/admin/logout_admin_auth.bloc/logout_admin_auth_bloc.dart';
-import 'package:mq_apps/application/auth/admin/register_admin_auth_bloc/register_admin_auth_bloc.dart';
-import 'package:mq_apps/application/auth/admin/update_admin_auth_bloc/update_admin_auth_bloc.dart';
+// 🧱 User Auth Blocs
 import 'package:mq_apps/application/auth/user/login_auth_bloc/login_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/logout_auth_bloc/logout_auth_bloc.dart';
 import 'package:mq_apps/application/auth/user/register_auth_bloc/register_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/update_auth_bloc/update_auth_bloc.dart';
+import 'package:mq_apps/application/auth/user/auth_bloc/auth_bloc.dart';
 
-// 🎧 Category Blocs
-import 'package:mq_apps/application/podcast/category/create_admin_category_bloc/create_admin_category_bloc.dart';
-import 'package:mq_apps/application/podcast/category/admin_category_bloc/admin_category_bloc.dart';
+// 🎧 Podcast Blocs
+import 'package:mq_apps/application/podcast/category/category_bloc/category_bloc.dart';
+import 'package:mq_apps/application/podcast/category/category_by_id_bloc/category_by_id_bloc.dart';
+import 'package:mq_apps/application/podcast/audio/audio_podcast_bloc/audio_podcast_bloc.dart';
 
 // 🕌 Prayer Bloc
 import 'package:mq_apps/application/prayer/prayer_bloc/prayer_bloc.dart';
@@ -24,7 +23,7 @@ import 'package:mq_apps/infrastructure/interface/prayer/i_prayer_repositories.da
 // ⚙️ Core
 import 'package:mq_apps/locator.dart';
 import 'package:mq_apps/presentation/routes/app_router.dart';
-import 'package:mq_apps/depedencies.dart'; // ✅ biar bisa pakai locator
+import 'package:mq_apps/depedencies.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -38,33 +37,20 @@ class MyApp extends StatelessWidget {
       builder: (_, child) {
         return MultiBlocProvider(
           providers: [
-            // 🔹 PrayerBloc
+            // 🕌 Prayer
             BlocProvider(create: (_) => PrayerBloc(PrayerRepository())),
 
-            // 🔹 Login Admin Bloc
-            BlocProvider(create: (_) => locator<LoginAdminAuthBloc>()),
-
-            // 🔹 Me Admin Bloc
-            BlocProvider(create: (_) => locator<MeAdminAuthBloc>()),
-
-            // 🔹 Update Admin Bloc
-            BlocProvider(create: (_) => locator<UpdateAdminAuthBloc>()),
-
-            // 🔹 Register Admin Bloc
-            BlocProvider(create: (_) => locator<RegisterAdminAuthBloc>()),
-
-            // ✅ Logout Admin Bloc
-            BlocProvider(create: (_) => locator<LogoutAdminAuthBloc>()),
-
-            // ✅ Create Admin Category Bloc
-            BlocProvider(create: (_) => locator<CreateAdminCategoryBloc>()),
-
-            // ✅ Admin Category Bloc (Get All Category)
-            BlocProvider(create: (_) => locator<AdminCategoryBloc>()),
-
+            // 🧱 Auth
             BlocProvider(create: (_) => locator<RegisterAuthBloc>()),
-
             BlocProvider(create: (_) => locator<LoginAuthBloc>()),
+            BlocProvider(create: (_) => locator<LogoutAuthBloc>()),
+            BlocProvider(create: (_) => locator<UpdateAuthBloc>()),
+            BlocProvider(create: (_) => locator<AuthBloc>()),
+
+            // 🎧 Podcast
+            BlocProvider(create: (_) => locator<CategoryBloc>()),
+            BlocProvider(create: (_) => locator<CategoryByIdBloc>()),
+            BlocProvider(create: (_) => locator<AudioPodcastBloc>()),
           ],
           child: MaterialApp.router(
             title: 'MQFM',

@@ -15,6 +15,7 @@ _$UserAuthImpl _$$UserAuthImplFromJson(Map<String, dynamic> json) =>
           : UserData.fromJson(json['data'] as Map<String, dynamic>),
       timestamp: json['timestamp'] as String?,
       traceId: json['trace_id'] as String?,
+      adminId: (json['admin_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$UserAuthImplToJson(_$UserAuthImpl instance) =>
@@ -24,6 +25,7 @@ Map<String, dynamic> _$$UserAuthImplToJson(_$UserAuthImpl instance) =>
       'data': instance.data,
       'timestamp': instance.timestamp,
       'trace_id': instance.traceId,
+      'admin_id': instance.adminId,
     };
 
 _$UserDataImpl _$$UserDataImplFromJson(Map<String, dynamic> json) =>

@@ -20,14 +20,10 @@ AuthRequest _$AuthRequestFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AuthRequest {
-  String? get email =>
-      throw _privateConstructorUsedError; // opsional (buat register)
-  String? get username =>
-      throw _privateConstructorUsedError; // opsional (buat register)
-  String? get phone =>
-      throw _privateConstructorUsedError; // opsional (buat register)
-  String? get identifier =>
-      throw _privateConstructorUsedError; // bisa email / username / phone (buat login)
+  String? get email => throw _privateConstructorUsedError;
+  String? get username => throw _privateConstructorUsedError;
+  String? get phone => throw _privateConstructorUsedError;
+  String? get identifier => throw _privateConstructorUsedError;
   String get password => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -168,16 +164,12 @@ class _$AuthRequestImpl extends _AuthRequest {
 
   @override
   final String? email;
-// opsional (buat register)
   @override
   final String? username;
-// opsional (buat register)
   @override
   final String? phone;
-// opsional (buat register)
   @override
   final String? identifier;
-// bisa email / username / phone (buat login)
   @override
   final String password;
 
@@ -234,16 +226,473 @@ abstract class _AuthRequest extends AuthRequest {
 
   @override
   String? get email;
-  @override // opsional (buat register)
+  @override
   String? get username;
-  @override // opsional (buat register)
+  @override
   String? get phone;
-  @override // opsional (buat register)
+  @override
   String? get identifier;
-  @override // bisa email / username / phone (buat login)
+  @override
   String get password;
   @override
   @JsonKey(ignore: true)
   _$$AuthRequestImplCopyWith<_$AuthRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LogoutRequest _$LogoutRequestFromJson(Map<String, dynamic> json) {
+  return _LogoutRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LogoutRequest {
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LogoutRequestCopyWith<$Res> {
+  factory $LogoutRequestCopyWith(
+          LogoutRequest value, $Res Function(LogoutRequest) then) =
+      _$LogoutRequestCopyWithImpl<$Res, LogoutRequest>;
+}
+
+/// @nodoc
+class _$LogoutRequestCopyWithImpl<$Res, $Val extends LogoutRequest>
+    implements $LogoutRequestCopyWith<$Res> {
+  _$LogoutRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+}
+
+/// @nodoc
+abstract class _$$LogoutRequestImplCopyWith<$Res> {
+  factory _$$LogoutRequestImplCopyWith(
+          _$LogoutRequestImpl value, $Res Function(_$LogoutRequestImpl) then) =
+      __$$LogoutRequestImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$LogoutRequestImplCopyWithImpl<$Res>
+    extends _$LogoutRequestCopyWithImpl<$Res, _$LogoutRequestImpl>
+    implements _$$LogoutRequestImplCopyWith<$Res> {
+  __$$LogoutRequestImplCopyWithImpl(
+      _$LogoutRequestImpl _value, $Res Function(_$LogoutRequestImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LogoutRequestImpl extends _LogoutRequest {
+  const _$LogoutRequestImpl() : super._();
+
+  factory _$LogoutRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LogoutRequestImplFromJson(json);
+
+  @override
+  String toString() {
+    return 'LogoutRequest()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$LogoutRequestImpl);
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LogoutRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _LogoutRequest extends LogoutRequest {
+  const factory _LogoutRequest() = _$LogoutRequestImpl;
+  const _LogoutRequest._() : super._();
+
+  factory _LogoutRequest.fromJson(Map<String, dynamic> json) =
+      _$LogoutRequestImpl.fromJson;
+}
+
+UpdateAuthRequest _$UpdateAuthRequestFromJson(Map<String, dynamic> json) {
+  return _UpdateAuthRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UpdateAuthRequest {
+  @JsonKey(name: 'new_email')
+  String? get email => throw _privateConstructorUsedError;
+  @JsonKey(name: 'new_username')
+  String? get username => throw _privateConstructorUsedError;
+  @JsonKey(name: 'new_phone')
+  String? get phone => throw _privateConstructorUsedError;
+  @JsonKey(name: 'new_password')
+  String? get password => throw _privateConstructorUsedError;
+
+  /// 🔥 file yang user pilih
+  @JsonKey(ignore: true)
+  File? get profileImage => throw _privateConstructorUsedError;
+  String? get initial => throw _privateConstructorUsedError;
+  @JsonKey(name: 'primary_color')
+  String? get primaryColor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'background_top')
+  String? get backgroundTop => throw _privateConstructorUsedError;
+  @JsonKey(name: 'background_down')
+  String? get backgroundDown => throw _privateConstructorUsedError;
+  @JsonKey(name: 'text_color')
+  String? get textColor => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $UpdateAuthRequestCopyWith<UpdateAuthRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UpdateAuthRequestCopyWith<$Res> {
+  factory $UpdateAuthRequestCopyWith(
+          UpdateAuthRequest value, $Res Function(UpdateAuthRequest) then) =
+      _$UpdateAuthRequestCopyWithImpl<$Res, UpdateAuthRequest>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'new_email') String? email,
+      @JsonKey(name: 'new_username') String? username,
+      @JsonKey(name: 'new_phone') String? phone,
+      @JsonKey(name: 'new_password') String? password,
+      @JsonKey(ignore: true) File? profileImage,
+      String? initial,
+      @JsonKey(name: 'primary_color') String? primaryColor,
+      @JsonKey(name: 'background_top') String? backgroundTop,
+      @JsonKey(name: 'background_down') String? backgroundDown,
+      @JsonKey(name: 'text_color') String? textColor});
+}
+
+/// @nodoc
+class _$UpdateAuthRequestCopyWithImpl<$Res, $Val extends UpdateAuthRequest>
+    implements $UpdateAuthRequestCopyWith<$Res> {
+  _$UpdateAuthRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? email = freezed,
+    Object? username = freezed,
+    Object? phone = freezed,
+    Object? password = freezed,
+    Object? profileImage = freezed,
+    Object? initial = freezed,
+    Object? primaryColor = freezed,
+    Object? backgroundTop = freezed,
+    Object? backgroundDown = freezed,
+    Object? textColor = freezed,
+  }) {
+    return _then(_value.copyWith(
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      password: freezed == password
+          ? _value.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String?,
+      profileImage: freezed == profileImage
+          ? _value.profileImage
+          : profileImage // ignore: cast_nullable_to_non_nullable
+              as File?,
+      initial: freezed == initial
+          ? _value.initial
+          : initial // ignore: cast_nullable_to_non_nullable
+              as String?,
+      primaryColor: freezed == primaryColor
+          ? _value.primaryColor
+          : primaryColor // ignore: cast_nullable_to_non_nullable
+              as String?,
+      backgroundTop: freezed == backgroundTop
+          ? _value.backgroundTop
+          : backgroundTop // ignore: cast_nullable_to_non_nullable
+              as String?,
+      backgroundDown: freezed == backgroundDown
+          ? _value.backgroundDown
+          : backgroundDown // ignore: cast_nullable_to_non_nullable
+              as String?,
+      textColor: freezed == textColor
+          ? _value.textColor
+          : textColor // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$UpdateAuthRequestImplCopyWith<$Res>
+    implements $UpdateAuthRequestCopyWith<$Res> {
+  factory _$$UpdateAuthRequestImplCopyWith(_$UpdateAuthRequestImpl value,
+          $Res Function(_$UpdateAuthRequestImpl) then) =
+      __$$UpdateAuthRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'new_email') String? email,
+      @JsonKey(name: 'new_username') String? username,
+      @JsonKey(name: 'new_phone') String? phone,
+      @JsonKey(name: 'new_password') String? password,
+      @JsonKey(ignore: true) File? profileImage,
+      String? initial,
+      @JsonKey(name: 'primary_color') String? primaryColor,
+      @JsonKey(name: 'background_top') String? backgroundTop,
+      @JsonKey(name: 'background_down') String? backgroundDown,
+      @JsonKey(name: 'text_color') String? textColor});
+}
+
+/// @nodoc
+class __$$UpdateAuthRequestImplCopyWithImpl<$Res>
+    extends _$UpdateAuthRequestCopyWithImpl<$Res, _$UpdateAuthRequestImpl>
+    implements _$$UpdateAuthRequestImplCopyWith<$Res> {
+  __$$UpdateAuthRequestImplCopyWithImpl(_$UpdateAuthRequestImpl _value,
+      $Res Function(_$UpdateAuthRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? email = freezed,
+    Object? username = freezed,
+    Object? phone = freezed,
+    Object? password = freezed,
+    Object? profileImage = freezed,
+    Object? initial = freezed,
+    Object? primaryColor = freezed,
+    Object? backgroundTop = freezed,
+    Object? backgroundDown = freezed,
+    Object? textColor = freezed,
+  }) {
+    return _then(_$UpdateAuthRequestImpl(
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      password: freezed == password
+          ? _value.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String?,
+      profileImage: freezed == profileImage
+          ? _value.profileImage
+          : profileImage // ignore: cast_nullable_to_non_nullable
+              as File?,
+      initial: freezed == initial
+          ? _value.initial
+          : initial // ignore: cast_nullable_to_non_nullable
+              as String?,
+      primaryColor: freezed == primaryColor
+          ? _value.primaryColor
+          : primaryColor // ignore: cast_nullable_to_non_nullable
+              as String?,
+      backgroundTop: freezed == backgroundTop
+          ? _value.backgroundTop
+          : backgroundTop // ignore: cast_nullable_to_non_nullable
+              as String?,
+      backgroundDown: freezed == backgroundDown
+          ? _value.backgroundDown
+          : backgroundDown // ignore: cast_nullable_to_non_nullable
+              as String?,
+      textColor: freezed == textColor
+          ? _value.textColor
+          : textColor // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UpdateAuthRequestImpl extends _UpdateAuthRequest {
+  const _$UpdateAuthRequestImpl(
+      {@JsonKey(name: 'new_email') this.email,
+      @JsonKey(name: 'new_username') this.username,
+      @JsonKey(name: 'new_phone') this.phone,
+      @JsonKey(name: 'new_password') this.password,
+      @JsonKey(ignore: true) this.profileImage,
+      this.initial,
+      @JsonKey(name: 'primary_color') this.primaryColor,
+      @JsonKey(name: 'background_top') this.backgroundTop,
+      @JsonKey(name: 'background_down') this.backgroundDown,
+      @JsonKey(name: 'text_color') this.textColor})
+      : super._();
+
+  factory _$UpdateAuthRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UpdateAuthRequestImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'new_email')
+  final String? email;
+  @override
+  @JsonKey(name: 'new_username')
+  final String? username;
+  @override
+  @JsonKey(name: 'new_phone')
+  final String? phone;
+  @override
+  @JsonKey(name: 'new_password')
+  final String? password;
+
+  /// 🔥 file yang user pilih
+  @override
+  @JsonKey(ignore: true)
+  final File? profileImage;
+  @override
+  final String? initial;
+  @override
+  @JsonKey(name: 'primary_color')
+  final String? primaryColor;
+  @override
+  @JsonKey(name: 'background_top')
+  final String? backgroundTop;
+  @override
+  @JsonKey(name: 'background_down')
+  final String? backgroundDown;
+  @override
+  @JsonKey(name: 'text_color')
+  final String? textColor;
+
+  @override
+  String toString() {
+    return 'UpdateAuthRequest(email: $email, username: $username, phone: $phone, password: $password, profileImage: $profileImage, initial: $initial, primaryColor: $primaryColor, backgroundTop: $backgroundTop, backgroundDown: $backgroundDown, textColor: $textColor)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateAuthRequestImpl &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.username, username) ||
+                other.username == username) &&
+            (identical(other.phone, phone) || other.phone == phone) &&
+            (identical(other.password, password) ||
+                other.password == password) &&
+            (identical(other.profileImage, profileImage) ||
+                other.profileImage == profileImage) &&
+            (identical(other.initial, initial) || other.initial == initial) &&
+            (identical(other.primaryColor, primaryColor) ||
+                other.primaryColor == primaryColor) &&
+            (identical(other.backgroundTop, backgroundTop) ||
+                other.backgroundTop == backgroundTop) &&
+            (identical(other.backgroundDown, backgroundDown) ||
+                other.backgroundDown == backgroundDown) &&
+            (identical(other.textColor, textColor) ||
+                other.textColor == textColor));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      email,
+      username,
+      phone,
+      password,
+      profileImage,
+      initial,
+      primaryColor,
+      backgroundTop,
+      backgroundDown,
+      textColor);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateAuthRequestImplCopyWith<_$UpdateAuthRequestImpl> get copyWith =>
+      __$$UpdateAuthRequestImplCopyWithImpl<_$UpdateAuthRequestImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UpdateAuthRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _UpdateAuthRequest extends UpdateAuthRequest {
+  const factory _UpdateAuthRequest(
+          {@JsonKey(name: 'new_email') final String? email,
+          @JsonKey(name: 'new_username') final String? username,
+          @JsonKey(name: 'new_phone') final String? phone,
+          @JsonKey(name: 'new_password') final String? password,
+          @JsonKey(ignore: true) final File? profileImage,
+          final String? initial,
+          @JsonKey(name: 'primary_color') final String? primaryColor,
+          @JsonKey(name: 'background_top') final String? backgroundTop,
+          @JsonKey(name: 'background_down') final String? backgroundDown,
+          @JsonKey(name: 'text_color') final String? textColor}) =
+      _$UpdateAuthRequestImpl;
+  const _UpdateAuthRequest._() : super._();
+
+  factory _UpdateAuthRequest.fromJson(Map<String, dynamic> json) =
+      _$UpdateAuthRequestImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'new_email')
+  String? get email;
+  @override
+  @JsonKey(name: 'new_username')
+  String? get username;
+  @override
+  @JsonKey(name: 'new_phone')
+  String? get phone;
+  @override
+  @JsonKey(name: 'new_password')
+  String? get password;
+  @override
+
+  /// 🔥 file yang user pilih
+  @JsonKey(ignore: true)
+  File? get profileImage;
+  @override
+  String? get initial;
+  @override
+  @JsonKey(name: 'primary_color')
+  String? get primaryColor;
+  @override
+  @JsonKey(name: 'background_top')
+  String? get backgroundTop;
+  @override
+  @JsonKey(name: 'background_down')
+  String? get backgroundDown;
+  @override
+  @JsonKey(name: 'text_color')
+  String? get textColor;
+  @override
+  @JsonKey(ignore: true)
+  _$$UpdateAuthRequestImplCopyWith<_$UpdateAuthRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
